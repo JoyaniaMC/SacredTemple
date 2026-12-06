@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "sacredtemple",
+  "version": "${version}",
+  "name": "SacredTemple",
+  "description": "Get New Scripture every time you log in!",
+  "authors": ["Joyedlion"],
+  "contact": {
+    "issues": "https://github.com/JoyaniaMC/SacredTemple/issues"
+  },
+  "license": "All-Rights-Reserved",
+  "icon": "assets/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-datagen": [
+      "xyz.joyania.sacredtemple.client.SacredtempleDataGenerator"
+    ],
+    "client": [
+      "xyz.joyania.sacredtemple.client.SacredtempleClient"
+    ],
+    "main": [
+      "xyz.joyania.sacredtemple.Sacredtemple"
+    ]
+  },
+  "mixins": [
+    "sacredtemple.mixins.json",
+    {
+      "config": "sacredtemple.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
